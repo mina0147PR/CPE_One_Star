@@ -1,76 +1,51 @@
 #include <stdio.h>
-int main(){
-    int place_x, place_y;
-    int x, y;
-    char direction; 
-    char go [110];
-    int lost;
-    int mark[55][55] = {0};  //標記 給大於50避免超過
-    //char direction [4] = {N,E,S,W};
-    if (scanf("%d %d",&place_x,&place_y) != 2){
-        return 0;
-    }
+#include <ctype.h>
+
+int main()
+{
+    int n;
+    char input[10000];
+    int apppear[26] = {0};
     
-    while (scanf("%d %d %c",&x, &y, &direction) == 3){
-        scanf("%s",go);
-        lost = 0;
-        for (int i = 0; go[i] != '\0'; i++){
-            if (go[i] == 'R'){
-                if (direction == 'N'){
-                    direction = 'E';
-                }else if (direction == 'E'){
-                    direction = 'S';
-                }else if (direction == 'S'){
-                    direction = 'W';
-                }else if (direction == 'W'){
-                    direction ='N';
-                }
-                
-            }else if(go[i] == 'L'){
-                if (direction == 'N'){
-                    direction = 'W';
-                }else if (direction == 'E'){
-                    direction = 'N';
-                }else if (direction == 'S'){
-                    direction = 'E';
-                }else if (direction == 'W'){
-                    direction ='S';
-                }
-                
-            }else if(go[i] == 'F'){
-                int next_x = x;
-                int next_y = y;
-                
-                if (direction == 'N'){
-                    next_y++;
-                }else if (direction == 'E'){
-                    next_x++;
-                }else if (direction == 'S'){
-                    next_y--;
-                }else if (direction == 'W'){
-                    next_x--;
-                }
-                
-                if (next_x > place_x || next_y > place_y || next_x < 0 || next_y < 0){
-                    if (mark[x][y] == 1){
-                        continue;
-                    }else{
-                        mark[x][y] = 1;
-                        lost = 1;
-                        break;
-                    }
-                }else{
-                    x = next_x;
-                    y = next_y;
-                }
+    scanf("%d", &n);
+    getchar();
+    
+    for(int i = 0; i < n; i++)
+    {
+        //輸入
+        fgets(input, sizeof(input),stdin);
+        for(int j = 0; input[j] != '\0'; j++)
+        {
+            //算有幾個
+            if(isalpha((unsigned char)input[j]))
+            {
+                input[j] = toupper((unsigned char)input[j]);
+                apppear[input[j] - 'A']++;
             }
         }
-        if (lost) {
-            printf("%d %d %c LOST\n", x, y, direction);
-        } else {
-            printf("%d %d %c\n", x, y, direction);
+        
+    }
+    //輸出
+    //照出現次數排
+    //照大小排
+    int max = 0;
+    for(int j = 0; j < 26; j++)
+    {
+        if(apppear[j] > max)
+        {
+            max = apppear[j];
         }
     }
-    
+    for(int k = max; k > 0; k--)
+    {
+        for(int j = 0; j < 26; j++)
+        {
+            if(apppear[j] == k)
+            {
+                printf("%c %d\n", j + 'A', k);
+            }
+        }
+    }
+
     return 0;
 }
